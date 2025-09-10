@@ -1,0 +1,18 @@
+function createCounter() {
+  // This is the outer lexical environment that the closure will 'remember'.
+  let count = 0; 
+
+  // The inner function is a closure. It "closes over" the 'count' variable.
+  return function() {
+    count++;
+    console.log(count);
+  };
+}
+
+const counter1 = createCounter(); // counter1 is now the inner function.
+const counter2 = createCounter(); // counter2 is a new, separate closure.
+
+counter1(); // Output: 1
+counter1(); // Output: 2
+counter2(); // Output: 1 (It has its own separate 'count' variable)
+counter1(); // Output: 3
